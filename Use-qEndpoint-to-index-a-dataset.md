@@ -1,3 +1,5 @@
+## Start the endpoint
+
 To index a dataset, you need first to start the endpoint, as an example run you can download latest qEndpoint version jar ([latest](https://github.com/the-qa-company/qEndpoint/releases/latest/download/qendpoint.jar)) and run it with this command:
 
 ```bash
@@ -6,6 +8,8 @@ java -Xmx10G -jar qendpoint.jar
 ```
 
 10G is the amount of RAM used by the system, 10G is the minimum for the wikidata-all dataset, 6G is enough for the wikidata-truthy dataset. ([see the difference](https://m.mediawiki.org/wiki/Wikibase/Indexing/RDF_Dump_Format#Truthy_statements))
+
+## Upload your dataset
 
 Once the endpoint is started, you need to send your dataset, we will use the Wikidata-latest dataset (all) as an example, but you can also use the truthy dataset if you don't want all the statements.
 
