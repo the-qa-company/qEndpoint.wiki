@@ -20,3 +20,23 @@ You can specify the maximum number of seconds a query can use to run, by default
 mdlc:main mdlc:timeoutQuery 300 .
 mdlc:main mdlc:timeoutUpdate 300 .
 ```
+
+## Custom params
+
+You can use custom variables in your repo_model file, you can define them with
+
+```java
+
+mdlc:main mdlc:parsedStringParam [ mdlc:paramKey "myparam1" ; mdlc:paramValue "my value 1" ] , 
+                                 [ mdlc:paramKey "myparam2" ; mdlc:paramValue "my value 2" ] .
+``` 
+
+Then you can use the qEndpoint datatype `mdlc:parsedString` to use it, for example
+
+```turtle
+ex:demo ex:pred "this is ${myparam1}"^^mdlc:parsedString
+# Is the same as 
+ex:demo ex:pred "this is my value 1"
+```
+
+It can be used if you need to put multiple time the same thing.
