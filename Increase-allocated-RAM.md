@@ -1,4 +1,7 @@
-- [standalone](#standalone)
+- [Standalone](#standalone)
+- [Windows](#windows)
+- [Linux](#linux)
+- [Macos](#macos)
 
 # Standalone
 
@@ -30,11 +33,11 @@ You simply need to add `-XmxNG`, where N is the number of gigs allocated in the 
 java-options=-Djpackage.app-version=CURRENT_VERSION -Xmx10G
 ```
 
-# MacOS
+# Linux
 
-The default installation location of qendpoint is `/Library/qendpoint.app/`, you need to go to the `app/qendpoint.cfg` file.
+You need to go in the installation directory TODO: FIND WHERE?
 
-In the `app/qendpoint.cfg` you need to find the line 
+You need to find the line 
 
 ```cfg
 [JavaOptions]
@@ -50,11 +53,12 @@ You simply need to add `-XmxNG`, where N is the number of gigs allocated in the 
 java-options=-Djpackage.app-version=CURRENT_VERSION -Xmx10G
 ```
 
-# Linux
 
-You need to go in the installation directory TODO: FIND WHERE?
+# MacOS
 
-You need to find the line 
+The default installation location of qendpoint is `/Library/qendpoint.app/`, you need to go to the `app/qendpoint.cfg` file.
+
+In the `app/qendpoint.cfg` you need to find the line 
 
 ```cfg
 [JavaOptions]
