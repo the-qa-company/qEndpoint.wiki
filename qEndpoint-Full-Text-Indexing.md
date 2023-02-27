@@ -2,6 +2,16 @@ In qEndpoint, you can configure into the repo_model.ttl file an index to enable 
 
 [You have multiple example of model here](https://github.com/the-qa-company/qEndpoint/tree/master/hdt-qs-backend/src/test/resources/model), but we will describe how to add a simple node to handle this.
 
+## Prefixes
+
+The prefixes used in this page are:
+
+```turtle
+@prefix mdlc: <http://the-qa-company.com/modelcompiler/> .
+@prefix my: <http://example.org/#> .
+@prefix search: <http://www.openrdf.org/contrib/lucenesail#> .
+```
+
 ## Simple text indexing
 
 You can describe a simple node do text indexing like this one:
@@ -14,6 +24,9 @@ _:mainNode mdlc:type mdlc:luceneNode ;
             mdlc:dirLocation "${locationNative}lucene"^^mdlc:parsedString ;
             # Define the language(s) indexed by the Lucene index, here "fr" (French) and "es" (Spanish) (uncomment to add)
             # mdlc:luceneLang "es", "fr" ;
+            # Define the node's ID, this parameter is important if you are using multiple indexes, if this ID is set, you need to add
+            # the ID in the query
+            # search:indexid my:luceneIndex ;
             # Define the reindex query for the lucene sail, the query should be ordered by ?s
             mdlc:luceneReindexQuery "SELECT * {?s ?p ?o} order by ?s" ;
             # Describe the evaluation mode of the queries, for native or endpointStore storage, use NATIVE
@@ -29,7 +42,9 @@ PREFIX search: <http://www.openrdf.org/contrib/lucenesail#>
 
 ?subj search:matches [
 	      search:query "search terms...";
-	      search:property my:property;
+	      search:property my:property ;
+              # specify the index ID of the node, mandatory if it was specified in the model.ttl file.
+              # search:indexid my:luceneIndex ;
 	      search:score ?score;
 	      search:snippet ?snippet ] .
 ```
@@ -40,7 +55,7 @@ PREFIX search: <http://www.openrdf.org/contrib/lucenesail#>
 
 With qEndpoint, you can config multiple Full-text index to have specific rules to search over them.
 
-In you `model.ttl`, you can create a Lucene node like explained in the [Simple text indexing](#simple-text-indexing) part, but you can also add filter to your node to only handle certain triples. This is done by using filters.
+In you `model.ttl`, you can create a Lucene node like explained in the [Simple text indexing](#simple-text-indexing) part, but you can also add filter to your node to only handle certain triples. This is done by using filters. The filters will only impact the sails during the add/remove/select operations, not during dataset indexing, **you need to specify a custom `mdlc:luceneReindexQuery` query to compute the index at indexing time.**
 
 ### Filters
 
@@ -178,12 +193,44 @@ This little example can be translated to this expression:
 (FILTER_A and FILTER_B) or FILTER_C
 ```
 
-```java
+### Multitype filters
 
-// TODO: Explain multi-filter
+The type filtering is important, but not optimized for multiple type checks in the same flux, to do that, you need to use a `mdlc:multiFilterNode` node.
 
-// TODO: Explain Reindex query
+**Example**
 
-// TODO: Explain chains
-
+```turtle
+_:multiTypeFilter mdlc:type mdlc:multiFilterNode ;
+                  mdlc:typeFilterPredicate my:typeof ;
+                  mdlc:node [
+                      mdlc:typeFilterObject my:type1;
+                      mdlc:node my:luceneNode1
+                  ] , [
+                      mdlc:typeFilterObject my:type2;
+                      mdlc:node my:luceneNode2
+                  ] .
 ```
+
+In this example, the `my:typeof` predicate is used as a typeof predicate and 2 types are selected, the `my:type1` type linked with the `my:luceneNode1` node and the `my:type2` type linked with the `my:luceneNode2` node (You can specify more than 2 types).
+
+It can used for example to have one luceneNode indexing the clients of a company and another one indexing the products of a company, these 2 sets can be big and are obviously not overlapping.
+
+### Node chains
+
+Node chains are used if you want to combine 2 nodes together. The type is `mdlc:linkedSailNode`.
+
+**example**
+
+```turtle
+_:lucenechain1 mdlc:type mdlc:linkedSailNode ;
+               mdlc:node _:lucenesail_fr , 
+                         _:lucenesail_de , 
+                         _:lucenesail_es .
+```
+
+In this example we chain 3 lucene nodes. We can imagine one is only indexing French ("fr"), the 2nd German ("de") and the 3rd Spanish ("es") literals.
+
+
+
+
+
