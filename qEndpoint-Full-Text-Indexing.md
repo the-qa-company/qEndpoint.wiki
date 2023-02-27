@@ -106,12 +106,79 @@ You can describe the type of the node with the `mdlc:type` predicate, you have m
                ] ;
                mdlc:paramLink _:luceneNode .
   ```
+- `mdlc:typeFilter` : Will only pass during add/remove/get the triples with a subject of a particular type, **the `mdlc:multiFilterNode` node is faster and better for multiple type checks.**
+  - Required param: `mdlc:typeFilterPredicate <is_of_type>`: describe the type predicate to define the type of a subject
+  - Required param: `mdlc:typeFilterObject <types>`: the filtered types
+  
+  Example, here `my:type1` and `my:type2` are the filtered types, but you can also specify only 1 or more than 3:
+  ```turtle
+  _:filterNode mdlc:type mdlc:filterNode ;
+               mdlc:paramFilter [
+                     mdlc:type mdlc:typeFilter ;
+                     # The predicate describing the type for a subject
+                     mdlc:typeFilterPredicate my:oftype ;
+                     # The filtered types
+                     mdlc:typeFilterObject my:type1, my:type2
+               ] ;
+               mdlc:paramLink _:luceneNode .
+  ```
 
+### Filters boolean operations
+
+Now we can filter our streams, but what if we want to use multiple filters? qEndpoint also has a syntax for that. It is done by using the `mdlc:paramFilterAnd` and `mdlc:paramFilterOr` predicates in the `mdlc:paramFilter`.
+
+**Example 1**
+
+```turtle
+_:filterNode mdlc:type mdlc:filterNode ;
+             mdlc:paramFilter [
+                  mdlc:type mdlc:typeFilterLuceneGeoExp
+                  mdlc:paramFilterOr: [
+                      mdlc:type mdlc:typeFilterLuceneExp
+                  ]
+             ] ;
+             mdlc:paramLink _:luceneNode .
+```
+
+Here we are filtering all the expression not containing a GeoSPARQL query or a Full text search query, the `mdlc:paramFilterOr` can contain multiple filters, the predicates are the same as with the `mdlc:paramFilter` objects.
+
+**Example 2**
+
+```turtle
+_:filterNode mdlc:type mdlc:filterNode ;
+             mdlc:paramFilter [
+                  mdlc:type mdlc:typeFilterLuceneExp
+                  mdlc:paramFilterAnd: [
+                      mdlc:type mdlc:predicateFilter ;
+                      mdlc:typeFilterPredicate my:description ;
+                  ]
+             ] ;
+             mdlc:paramLink _:luceneNode .
+```
+
+In this example, we are filtering the expressions with a full-text search and all the triples without a `my:description` predicate, it can be used for example to index all the descriptions.
+
+The boolean operators priorities as the same as in most of the programming languages.
+
+```turtle
+[] mdlc:paramFilter [
+    mdlc:type <FILTER_A>
+    mdlc:paramFilterAnd: [
+        mdlc:type <FILTER_B>
+    ],
+    mdlc:paramFilterOr: [
+        mdlc:type <FILTER_C>
+    ]
+].
+```
+
+This little example can be translated to this expression:
+
+```Python
+(FILTER_A and FILTER_B) or FILTER_C
+```
 
 ```java
-
-// TODO: Explain types of filter (wip)
-//       + BOOLEAN op over filters
 
 // TODO: Explain multi-filter
 
