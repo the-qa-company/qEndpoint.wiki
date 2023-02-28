@@ -1,4 +1,4 @@
-In qEndpoint, you can configure into the repo_model.ttl file an index to enable full-text or GeoSPARQL indexing
+In qEndpoint, you can configure the repo_model.ttl file to generate an index for full-text or GeoSPARQL indexing.
 
 [You have multiple example of model here](https://github.com/the-qa-company/qEndpoint/tree/master/hdt-qs-backend/src/test/resources/model), but we will describe how to add a simple node to handle this.
 
@@ -14,7 +14,7 @@ The prefixes used in this page are:
 
 ## Simple text indexing
 
-You can describe a simple node do text indexing like this one:
+You can describe a simple node to do text indexing like this one:
 
 ```turtle
 # Specify the main node
