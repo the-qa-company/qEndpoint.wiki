@@ -33,7 +33,7 @@ _:mainNode mdlc:type mdlc:luceneNode ;
             mdlc:luceneEvalMode "NATIVE"^^mdlc:parsedString.
 ```
 
-For location on disk, you can use the predefined options like `locationNative` for example, you can use all [the predefined options here](https://github.com/the-qa-company/qEndpoint/blob/master/hdt-qs-backend/src/main/java/com/the_qa_company/qendpoint/store/EndpointFiles.java)
+For location on disk, you can use the predefined options like `locationNative` for example, you can use all [the predefined options here](https://github.com/the-qa-company/qEndpoint/blob/master/hdt-qs-backend/src/main/java/com/the_qa_company/qendpoint/store/EndpointFiles.java).
 
 You can then search with the search virtual properties in your SPARQL queries:
 
