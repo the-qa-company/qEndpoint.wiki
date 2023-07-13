@@ -1,6 +1,6 @@
 In qEndpoint, you can configure the repo_model.ttl file to generate an index for full-text or GeoSPARQL indexing.
 
-[You have multiple example of model here](https://github.com/the-qa-company/qEndpoint/tree/master/hdt-qs-backend/src/test/resources/model), but we will describe how to add a simple node to handle this.
+[You have multiple examples of model here](https://github.com/the-qa-company/qEndpoint/tree/master/hdt-qs-backend/src/test/resources/model), but we will describe how to add a simple node to handle this.
 
 ## Prefixes
 
@@ -49,11 +49,11 @@ PREFIX search: <http://www.openrdf.org/contrib/lucenesail#>
 	      search:snippet ?snippet ] .
 ```
 
-## Multiple index with flux filtering
+## Multiple indexes with flux filtering
 
 [You can find demo models here](https://github.com/the-qa-company/qEndpoint/tree/master/hdt-qs-backend/src/test/resources/model)
 
-With qEndpoint, you can config multiple Full-text index to have specific rules to search over them.
+With qEndpoint, you can config multiple Full-text indexes to have specific rules to search over them.
 
 In you `model.ttl`, you can create a Lucene node like explained in the [Simple text indexing](#simple-text-indexing) part, but you can also add filter to your node to only handle certain triples. This is done by using filters. The filters will only impact the sails during the add/remove/select operations, not during dataset indexing, **you need to specify a custom `mdlc:luceneReindexQuery` query to compute the index at indexing time.**
 
@@ -70,7 +70,7 @@ _:filterNode mdlc:type mdlc:filterNode ;
              mdlc:paramLink _:luceneNode .
 ```
 
-You can describe the type of the node with the `mdlc:type` predicate, you have multiple type available:
+You can describe the type of the node with the `mdlc:type` predicate, you have multiple types available:
 
 - `mdlc:typeFilterLuceneExp` : Will only pass the SPARQL queries with a Lucene `search:matches` query.
   
